@@ -1,0 +1,95 @@
+/*
+ * index.css
+ *
+ * Global styles for ColorLens.
+ * Imports Tailwind CSS directives.
+ *
+ * Design system rules from 04_Frontend_Guidelines.pdf:
+ * - NO gradients anywhere (background: linear-gradient() is FORBIDDEN)
+ * - Flat white (#FFFFFF) or flat #F5F5F5 backgrounds only
+ * - Single-layer box-shadow at low opacity (max 0.08)
+ * - Font: DM Sans (body), Playfair Display (brand/headings), DM Mono (codes)
+ * - Mobile-first responsive (320px → 2560px)
+ * - Touch targets >= 44px on mobile
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Base resets ──────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FFFFFF;
+  color: #1A1A2E;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Typography helpers ───────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* ─── Accessibility: Focus ring ────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #E94560;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Horizontal scroll without scrollbar ─────────────────────────── */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ─── Touch target helpers ─────────────────────────────────────────── */
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ─── Swatch press animation ───────────────────────────────────────── */
+.swatch-press:active {
+  transform: scale(0.96);
+}
+
+/* ─── Utility: section divider ─────────────────────────────────────── */
+.section-divider {
+  height: 1px;
+  background-color: #E0E0E0;
+  margin: 32px 0;
+}
+
+/* ─── Responsive breakpoints (mirrors 04_Frontend_Guidelines.pdf) ─── */
+/* < 480px: default (single column, full-width) */
+/* 480–768px: slight padding increase */
+@media (min-width: 480px) {
+  body {
+    font-size: 15px;
+  }
+}
+
+/* 768px+: centering, right panel mode, 5-col grid */
+@media (min-width: 768px) {
+  /* DetailPanel: right panel mode (Framer Motion handles this per component) */
+}
